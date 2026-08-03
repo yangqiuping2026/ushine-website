@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UShine Design — Industrial Design Studio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #2563EB;
+            --primary-dark: #1D4ED8;
+            --primary-light: #EFF6FF;
+            --text-dark: #0F172A;
+            --text-medium: #475569;
+            --text-light: #94A3B8;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --bg-gray: #F1F5F9;
+            --border: #E2E8F0;
+            --success: #10B981;
+            --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
+            --radius: 12px;
+            --radius-lg: 20px;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover { color: var(--primary); }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher:hover { border-color: var(--primary); color: var(--primary); }
+        
+        .lang-switcher svg { width: 16px; height: 16px; }
+        
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            padding: 8px;
+            min-width: 140px;
+        }
+        
+        .lang-switcher:hover .lang-dropdown { display: block; }
+        
+        .lang-dropdown a {
+            display: block;
+            padding: 8px 12px;
+            color: var(--text-medium);
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+        
+        .lang-dropdown a:hover { background: var(--bg-gray); color: var(--primary); }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+        }
+        
+        /* ===== HERO ===== */
+        .hero {
+            padding: 160px 32px 100px;
+            background: linear-gradient(180deg, var(--primary-light) 0%, var(--bg-white) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px; right: -200px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 14px;
+            color: var(--text-medium);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+        
+        .hero-badge-dot {
+            width: 8px; height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            color: var(--text-medium);
+            max-width: 640px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--text-dark);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--text-dark);
+            transform: translateY(-1px);
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 64px;
+            margin-top: 80px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+        }
+        
+        .stat-item { text-align: center; }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -1px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        
+        /* ===== SECTION TITLES ===== */
+        .section {
+            padding: 100px 32px;
+        }
+        
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .section-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        
+        .section-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 16px auto 0;
+        }
+        
+        /* ===== SERVICES ===== */
+        .services {
+            background: var(--bg-light);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .service-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+        
+        .service-icon {
+            width: 52px; height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .service-icon.blue { background: #DBEAFE; }
+        .service-icon.purple { background: #EDE9FE; }
+        .service-icon.green { background: #D1FAE5; }
+        .service-icon.orange { background: #FED7AA; }
+        .service-icon.pink { background: #FCE7F3; }
+        .service-icon.cyan { background: #CFFAFE; }
+        
+        .service-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+        
+        .service-card p {
+            font-size: 15px;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+        
+        /* ===== PORTFOLIO ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .portfolio-item {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1;
+            background: var(--bg-gray);
+            transition: all 0.3s;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .portfolio-visual {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 24px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.75) 100%);
+            color: white;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        
+        .portfolio-overlay h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .portfolio-overlay p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .portfolio-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        /* Product visual styles */
+        .pv-massage-chair {
+            background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+        }
+        .pv-massage-chair::after {
+            content: '💆';
+            font-size: 80px;
+            filter: grayscale(0.3);
+        }
+        
+        .pv-beauty-device {
+            background: linear-gradient(135deg, #FDF2F8 0%, #FCE7F3 100%);
+        }
+        .pv-beauty-device::after {
+            content: '✨';
+            font-size: 80px;
+        }
+        
+        .pv-exercise-bike {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+        }
+        .pv-exercise-bike::after {
+            content: '🚴';
+            font-size: 80px;
+        }
+        
+        .pv-massage-sofa {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+        }
+        .pv-massage-sofa::after {
+            content: '🛋️';
+            font-size: 80px;
+        }
+        
+        .pv-face-beauty {
+            background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+        }
+        .pv-face-beauty::after {
+            content: '💎';
+            font-size: 80px;
+        }
+        
+        .pv-massager {
+            background: linear-gradient(135deg, #FAF5FF 0%, #EDE9FE 100%);
+        }
+        .pv-massager::after {
+            content: '🎯';
+            font-size: 80px;
+        }
+        
+        /* ===== PROCESS ===== */
+        .process {
+            background: var(--bg-light);
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 28px;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: var(--border);
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 56px; height: 56px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0 auto 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .process-step h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+        
+        .process-step p {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+        
+        /* ===== CTA ===== */
+        .cta-section {
+            padding: 80px 32px;
+        }
+        
+        .cta-box {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--primary) 0%, #7C3AED 100%);
+            border-radius: 24px;
+            padding: 64px 48px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 300px; height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .cta-box h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        
+        .cta-box p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            position: relative;
+        }
+        
+        .cta-box .btn-primary {
+            background: white;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .cta-box .btn-primary:hover {
+            background: var(--bg-light);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--text-dark);
+            color: var(--text-light);
+            padding: 64px 32px 32px;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 16px;
+        }
+        
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 320px;
+        }
+        
+        .footer-col h5 {
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-col a {
+            display: block;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        
+        .footer-col a:hover { color: white; }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        
+        .footer-bottom a { color: var(--text-light); text-decoration: none; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .services-grid, .portfolio-grid, .process-steps { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-stats { flex-direction: column; gap: 24px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">
+            <div class="logo-icon">U</div>
+            UShine Design
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="lang-switcher" style="position:relative">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>EN</span>
+                <div class="lang-dropdown">
+                    <a href="#">English</a>
+                    <a href="#">中文</a>
+                    <a href="#">Español</a>
+                    <a href="#">Deutsch</a>
+                    <a href="#">Français</a>
+                    <a href="#">日本語</a>
+                </div>
+            </div>
+            <a href="#contact" class="btn-primary">Get a Quote</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Trusted by 200+ global brands
+        </div>
+        <h1>
+            Transforming Ideas into <span class="gradient-text">Iconic Products</span>
+        </h1>
+        <p>
+            We are an industrial design studio specializing in consumer electronics, 
+            wellness devices, and smart lifestyle products. From concept to production, 
+            we bring your vision to life.
+        </p>
+        <div class="hero-cta">
+            <a href="#portfolio" class="btn-primary">View Our Work</a>
+            <a href="#contact" class="btn-secondary">Book a Consultation →</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">12+</div>
+                <div class="stat-label">Years of Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Global Clients</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section services" id="services">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-label">What We Do</div>
+            <h2 class="section-title">End-to-End Design Services</h2>
+            <p class="section-subtitle">
+                From initial concept sketches to manufacturing-ready files, we cover 
+                the entire product development lifecycle.
+            </p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon blue">✏️</div>
+                <h3>Industrial Design</h3>
+                <p>Concept ideation, form exploration, CMF strategy, and design language 
+                development that resonates with global markets.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon purple">📐</div>
+                <h3>Structural Design</h3>
+                <p>Engineering-driven structural design with DFM/DFA optimization, 
+                ensuring manufacturability and cost efficiency.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon green">🎨</div>
+                <h3>Brand & Visual Design</h3>
+                <p>Logo, VI system, packaging design, and brand identity that creates 
+                lasting impressions across cultures.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon orange">🔬</div>
+                <h3>Prototyping</h3>
+                <p>Rapid prototyping with SLA/SLS 3D printing, CNC machining, and 
+                silicone molding for fast iteration cycles.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon pink">📱</div>
+                <h3>UI/UX Design</h3>
+                <p>Digital interface design for smart devices, mobile apps, and 
+                IoT products with seamless user experiences.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon cyan">🏭</div>
+                <h3>Manufacturing Support</h3>
+                <p>Supplier coordination, quality control, and production 
+                management to ensure design intent is faithfully executed.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section class="section" id="portfolio">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-label">Our Work</div>
+            <h2 class="section-title">Selected Case Studies</h2>
+            <p class="section-subtitle">
+                A glimpse into our recent projects across wellness, beauty, fitness, 
+                and smart home categories.
+            </p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-visual pv-massage-chair"></div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Wellness</span>
+                    <h4>Premium Massage Chair</h4>
+                    <p>Full-body L-track massage system with AI body scanning</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-visual pv-beauty-device"></div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Beauty Tech</span>
+                    <h4>Hot & Cold Beauty Device</h4>
+                    <p>Multi-function facial treatment with temperature therapy</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-visual pv-exercise-bike"></div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Fitness</span>
+                    <h4>Mini Exercise Bike</h4>
+                    <p>Compact folding design with smart resistance control</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-visual pv-massage-sofa"></div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Furniture</span>
+                    <h4>Massage Sofa</h4>
+                    <p>Modular seating with integrated wellness features</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-visual pv-face-beauty"></div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Beauty Tech</span>
+                    <h4>Face-Slimming Device</h4>
+                    <p>Micro-current toning with ergonomic facial contour design</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-visual pv-massager"></div>
+                <div class="portfolio-overlay">
+                    <span class="portfolio-tag">Wellness</span>
+                    <h4>Fat-Reduction Massager</h4>
+                    <p>RF + EMS dual-mode body sculpting device</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="section process" id="process">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-label">How We Work</div>
+            <h2 class="section-title">A Proven 4-Step Process</h2>
+            <p class="section-subtitle">
+                Transparent, collaborative, and efficient — designed to minimize risk 
+                and maximize impact.
+            </p>
+        </div>
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Discovery</h4>
+                <p>Deep-dive into your market, users, competitors, and technical 
+                requirements to define the design brief.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Design</h4>
+                <p>Concept exploration, sketching, 3D modeling, and CMF 
+                development with iterative client feedback.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Prototype</h4>
+                <p>Physical prototypes for form validation, usability testing, 
+                and engineering verification.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Deliver</h4>
+                <p>Production-ready files, manufacturing support, and quality 
+                oversight through to mass production.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="contact">
+    <div class="cta-box">
+        <h2>Ready to Build Something Iconic?</h2>
+        <p>Tell us about your project. We'll get back to you within 24 hours.</p>
+        <a href="mailto:ouyang@ushinedesign.com" class="btn-primary">Start Your Project →</a>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">U</div>
+                    UShine Design
+                </a>
+                <p>Industrial design studio based in Shenzhen, China. 
+                We help brands worldwide create products people love.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Services</h5>
+                <a href="#">Industrial Design</a>
+                <a href="#">Structural Design</a>
+                <a href="#">Prototyping</a>
+                <a href="#">Brand Design</a>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <a href="#">About Us</a>
+                <a href="#">Portfolio</a>
+                <a href="#">Process</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <a href="mailto:ouyang@ushinedesign.com">ouyang@ushinedesign.com</a>
+                <a href="tel:+8618665186922">+86 186 6518 6922</a>
+                <a href="#">Building 3, No.1 Xinsheng Rd, Tangxia, Dongguan</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 UShine Industrial Design. All rights reserved.</span>
+            <div style="display:flex;gap:20px">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

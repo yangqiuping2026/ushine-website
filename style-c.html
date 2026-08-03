@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UShine Design — Premium Industrial Design Studio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #000000;
+            --bg-1: #0A0A0A;
+            --bg-2: #111111;
+            --bg-3: #1A1A1A;
+            --text: #F5F5F7;
+            --text-dim: #86868B;
+            --text-faint: #48484A;
+            --accent: #D4AF37;
+            --accent-light: #F0D77B;
+            --border: rgba(255,255,255,0.08);
+            --radius: 16px;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--bg-3); border-radius: 3px; }
+        
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(0,0,0,0.72);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 13px;
+            font-weight: 400;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover { color: var(--text); }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .lang-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: var(--bg-3);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 12px;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .lang-pill:hover { color: var(--accent); border-color: var(--accent); }
+        
+        .lang-menu {
+            display: none;
+            position: absolute;
+            top: 120%; right: 0;
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 6px;
+            min-width: 120px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        }
+        
+        .lang-pill:hover .lang-menu { display: block; }
+        
+        .lang-menu a {
+            display: block;
+            padding: 7px 14px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 12px;
+            border-radius: 6px;
+            transition: all 0.15s;
+        }
+        
+        .lang-menu a:hover { color: var(--accent); background: var(--bg-3); }
+        
+        .btn-gold {
+            background: var(--accent);
+            color: var(--bg);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .btn-gold:hover {
+            background: var(--accent-light);
+            box-shadow: 0 0 20px rgba(212,175,55,0.3);
+        }
+        
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-glow {
+            position: absolute;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 60%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+        
+        .hero-eyebrow {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+        
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -2.5px;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, var(--text) 0%, var(--text-dim) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero h1 .gold-accent {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 21px;
+            color: var(--text-dim);
+            max-width: 560px;
+            margin: 0 auto 40px;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .btn-light {
+            background: var(--text);
+            color: var(--bg);
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .btn-light:hover { background: #E5E5E7; }
+        
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        
+        .btn-ghost:hover { border-color: var(--text-dim); }
+        
+        /* Scroll indicator */
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-faint);
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .scroll-line {
+            width: 1px; height: 32px;
+            background: linear-gradient(180deg, var(--text-faint) 0%, transparent 100%);
+            animation: scrollDown 2s infinite;
+        }
+        
+        @keyframes scrollDown {
+            0% { opacity: 0; transform: translateY(-10px); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(10px); }
+        }
+        
+        /* ===== FEATURE PRODUCT ===== */
+        .feature-product {
+            padding: 0 24px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .feature-product-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg) 100%);
+            border-radius: 24px;
+            padding: 80px 48px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        
+        .feature-eyebrow {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        
+        .feature-title {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+        }
+        
+        .feature-desc {
+            font-size: 19px;
+            color: var(--text-dim);
+            max-width: 560px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+        }
+        
+        .feature-visual {
+            width: 200px; height: 200px;
+            margin: 0 auto;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+        
+        .feature-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 600px;
+            margin: 48px auto 0;
+        }
+        
+        .spec-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spec-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -1px;
+        }
+        
+        .spec-label {
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+        
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 120px 24px;
+        }
+        
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        
+        .section-eyebrow {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+        
+        .section-title {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+        
+        .section-subtitle {
+            font-size: 19px;
+            color: var(--text-dim);
+            max-width: 560px;
+            margin: 16px auto 0;
+            font-weight: 300;
+        }
+        
+        /* ===== SERVICES ===== */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .service-row {
+            display: grid;
+            grid-template-columns: 60px 200px 1fr 120px;
+            gap: 32px;
+            align-items: center;
+            padding: 36px 0;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .service-row:first-child { border-top: 1px solid var(--border); }
+        
+        .service-row:hover {
+            background: linear-gradient(90deg, transparent 0%, rgba(212,175,55,0.03) 50%, transparent 100%);
+        }
+        
+        .service-row:hover .service-num { color: var(--accent); }
+        .service-row:hover .service-name { color: var(--accent); }
+        
+        .service-num {
+            font-size: 14px;
+            color: var(--text-faint);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .service-name {
+            font-size: 24px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .service-desc {
+            font-size: 15px;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        
+        .service-arrow {
+            text-align: right;
+            color: var(--text-faint);
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        
+        .service-row:hover .service-arrow {
+            color: var(--accent);
+            transform: translateX(8px);
+        }
+        
+        /* ===== PORTFOLIO ===== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        .portfolio-card {
+            background: var(--bg-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .portfolio-card:hover {
+            border-color: rgba(212,175,55,0.3);
+            transform: translateY(-4px);
+        }
+        
+        .portfolio-visual {
+            width: 100%;
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-visual::after {
+            font-size: 100px;
+            transition: transform 0.4s;
+        }
+        
+        .portfolio-card:hover .portfolio-visual::after {
+            transform: scale(1.15);
+        }
+        
+        .pv-1 { background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%); }
+        .pv-1::after { content: '💆'; }
+        
+        .pv-2 { background: linear-gradient(135deg, #2D1B2D 0%, #1A1A2E 100%); }
+        .pv-2::after { content: '✨'; }
+        
+        .pv-3 { background: linear-gradient(135deg, #1B2D1B 0%, #16213E 100%); }
+        .pv-3::after { content: '🚴'; }
+        
+        .pv-4 { background: linear-gradient(135deg, #2D2D1B 0%, #1A1A2E 100%); }
+        .pv-4::after { content: '🛋️'; }
+        
+        .pv-5 { background: linear-gradient(135deg, #1B1B2D 0%, #2D1B2D 100%); }
+        .pv-5::after { content: '💎'; }
+        
+        .pv-6 { background: linear-gradient(135deg, #2D1B1B 0%, #1A2D2D 100%); }
+        .pv-6::after { content: '🎯'; }
+        
+        .portfolio-info {
+            padding: 28px;
+        }
+        
+        .portfolio-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(212,175,55,0.1);
+            color: var(--accent);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        
+        .portfolio-info h4 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        
+        .portfolio-info p {
+            font-size: 15px;
+            color: var(--text-dim);
+            font-weight: 300;
+        }
+        
+        /* ===== STATS ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 80px 24px;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .stat {
+            text-align: center;
+            border-right: 1px solid var(--border);
+            padding: 0 24px;
+        }
+        
+        .stat:last-child { border-right: none; }
+        
+        .stat-num {
+            font-size: 56px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+        
+        .stat-text {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-top: 12px;
+        }
+        
+        /* ===== PROCESS ===== */
+        .process-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        
+        .process-card {
+            background: var(--bg-1);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .process-card:hover {
+            border-color: rgba(212,175,55,0.3);
+            background: var(--bg-2);
+        }
+        
+        .process-num {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--accent);
+            opacity: 0.3;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        
+        .process-card h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .process-card p {
+            font-size: 14px;
+            color: var(--text-dim);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        
+        /* ===== CTA ===== */
+        .cta-section {
+            padding: 120px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-glow {
+            position: absolute;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 60%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+        
+        .cta-section p {
+            font-size: 19px;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--bg-1);
+            border-top: 1px solid var(--border);
+            padding: 64px 24px 32px;
+        }
+        
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        
+        .footer-brand .logo {
+            font-size: 20px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--text-dim);
+            max-width: 280px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .footer-col h5 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        
+        .footer-col a {
+            display: block;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        
+        .footer-col a:hover { color: var(--accent); }
+        
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+        
+        .footer-bottom a { color: var(--text-faint); text-decoration: none; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 40px; }
+            .section-title, .cta-section h2 { font-size: 32px; }
+            .feature-title { font-size: 32px; }
+            .services-list .service-row { grid-template-columns: 1fr; gap: 8px; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .process-cards { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="#" class="logo">UShine<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+            <div class="lang-pill" style="position:relative">
+                <span>🌐 EN</span>
+                <div class="lang-menu">
+                    <a href="#">English</a>
+                    <a href="#">中文</a>
+                    <a href="#">Español</a>
+                    <a href="#">Deutsch</a>
+                    <a href="#">Français</a>
+                    <a href="#">日本語</a>
+                </div>
+            </div>
+            <a href="#contact" class="btn-gold">Get a Quote</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow">Industrial Design Studio · Est. 2013</div>
+        <h1>
+            Design that <span class="gold-accent">elevates</span><br>
+            products into experiences
+        </h1>
+        <p>
+            We partner with global brands to create consumer electronics, wellness devices, 
+            and smart lifestyle products — from first sketch to mass production.
+        </p>
+        <div class="hero-cta">
+            <a href="#portfolio" class="btn-light">Explore Our Work</a>
+            <a href="#contact" class="btn-ghost">Request a Proposal</a>
+        </div>
+    </div>
+    <div class="scroll-hint">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ===== FEATURE PRODUCT ===== -->
+<section class="feature-product">
+    <div class="feature-product-inner">
+        <div class="feature-eyebrow">Featured Case Study</div>
+        <h2 class="feature-title">Premium Massage Chair</h2>
+        <p class="feature-desc">
+            A flagship wellness product reimagined — AI body scanning, L-track massage system, 
+            and zero-gravity positioning wrapped in a sculptural, premium form.
+        </p>
+        <div class="feature-visual">💆</div>
+        <div class="feature-specs">
+            <div class="spec-item">
+                <div class="spec-value">12</div>
+                <div class="spec-label">Massage Modes</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-value">4K</div>
+                <div class="spec-label">Body Scan Points</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-value">0</div>
+                <div class="spec-label">Gravity Position</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-eyebrow">Capabilities</div>
+            <h2 class="section-title">Comprehensive design services</h2>
+            <p class="section-subtitle">
+                One studio, every discipline. We cover the complete product development 
+                journey under one roof.
+            </p>
+        </div>
+        <div class="services-list">
+            <div class="service-row">
+                <div class="service-num">01</div>
+                <div class="service-name">Industrial Design</div>
+                <div class="service-desc">Concept development, form exploration, ergonomic studies, and design 
+                language systems that define product identity.</div>
+                <div class="service-arrow">→</div>
+            </div>
+            <div class="service-row">
+                <div class="service-num">02</div>
+                <div class="service-name">Structural Design</div>
+                <div class="service-desc">Engineering-driven structures with DFM/DFA optimization, material 
+                selection, and tolerance analysis for reliable mass production.</div>
+                <div class="service-arrow">→</div>
+            </div>
+            <div class="service-row">
+                <div class="service-num">03</div>
+                <div class="service-name">CMF Strategy</div>
+                <div class="service-desc">Color, material, and finish development that elevates perceived value 
+                and aligns with brand positioning across global markets.</div>
+                <div class="service-arrow">→</div>
+            </div>
+            <div class="service-row">
+                <div class="service-num">04</div>
+                <div class="service-name">Prototyping</div>
+                <div class="service-desc">Rapid iteration with SLA/SLS printing, CNC machining, and silicone 
+                molding for form validation and engineering verification.</div>
+                <div class="service-arrow">→</div>
+            </div>
+            <div class="service-row">
+                <div class="service-num">05</div>
+                <div class="service-name">UI/UX Design</div>
+                <div class="service-desc">Digital interface design for smart devices, IoT products, and companion 
+                apps — creating seamless physical-digital experiences.</div>
+                <div class="service-arrow">→</div>
+            </div>
+            <div class="service-row">
+                <div class="service-num">06</div>
+                <div class="service-name">Manufacturing Support</div>
+                <div class="service-desc">Supplier coordination, quality control, and production oversight to 
+                ensure design intent is faithfully executed at scale.</div>
+                <div class="service-arrow">→</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<div class="stats-row">
+    <div class="stat">
+        <div class="stat-num">12+</div>
+        <div class="stat-text">Years of Experience</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num">200+</div>
+        <div class="stat-text">Products Designed</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-text">International Clients</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-text">Client Retention</div>
+    </div>
+</div>
+
+<!-- ===== PORTFOLIO ===== -->
+<section class="section" id="portfolio">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-eyebrow">Portfolio</div>
+            <h2 class="section-title">Selected projects</h2>
+            <p class="section-subtitle">
+                Explore our work across wellness, beauty, fitness, and smart home categories.
+            </p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <div class="portfolio-visual pv-1"></div>
+                <div class="portfolio-info">
+                    <span class="portfolio-tag">Wellness</span>
+                    <h4>Premium Massage Chair</h4>
+                    <p>Full-body L-track massage system with AI body scanning and zero-gravity positioning.</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-visual pv-2"></div>
+                <div class="portfolio-info">
+                    <span class="portfolio-tag">Beauty Tech</span>
+                    <h4>Hot & Cold Beauty Device</h4>
+                    <p>Multi-function facial treatment device with precise temperature therapy control.</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-visual pv-3"></div>
+                <div class="portfolio-info">
+                    <span class="portfolio-tag">Fitness</span>
+                    <h4>Mini Exercise Bike</h4>
+                    <p>Compact, folding design with smart magnetic resistance and app connectivity.</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-visual pv-4"></div>
+                <div class="portfolio-info">
+                    <span class="portfolio-tag">Furniture</span>
+                    <h4>Massage Sofa</h4>
+                    <p>Modular seating system with integrated wellness and relaxation features.</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-visual pv-5"></div>
+                <div class="portfolio-info">
+                    <span class="portfolio-tag">Beauty Tech</span>
+                    <h4>Face-Slimming Device</h4>
+                    <p>Micro-current toning device with ergonomic facial contour design.</p>
+                </div>
+            </div>
+            <div class="portfolio-card">
+                <div class="portfolio-visual pv-6"></div>
+                <div class="portfolio-info">
+                    <span class="portfolio-tag">Wellness</span>
+                    <h4>Fat-Reduction Massager</h4>
+                    <p>Dual-mode RF + EMS body sculpting device with smart program selection.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="section" id="process">
+    <div class="section-inner">
+        <div class="section-header">
+            <div class="section-eyebrow">Process</div>
+            <h2 class="section-title">How we work</h2>
+            <p class="section-subtitle">
+                A structured, transparent process designed to minimize risk and deliver excellence.
+            </p>
+        </div>
+        <div class="process-cards">
+            <div class="process-card">
+                <div class="process-num">01</div>
+                <h4>Discover</h4>
+                <p>Market research, user analysis, competitive benchmarking, and technical feasibility.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-num">02</div>
+                <h4>Design</h4>
+                <p>Concept sketches, 3D modeling, CMF development, and iterative client refinement.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-num">03</div>
+                <h4>Prototype</h4>
+                <p>Physical prototypes for form validation, usability testing, and engineering verification.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-num">04</div>
+                <h4>Deliver</h4>
+                <p>Production-ready files, supplier coordination, and quality oversight to mass production.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" id="contact">
+    <div class="cta-glow"></div>
+    <div class="cta-content">
+        <h2>Let's build something exceptional.</h2>
+        <p>Share your project vision. We'll respond within 24 hours with next steps.</p>
+        <div style="display:flex;gap:12px;justify-content:center">
+            <a href="mailto:ouyang@ushinedesign.com" class="btn-gold">Start Your Project</a>
+            <a href="tel:+8618665186922" class="btn-ghost">Schedule a Call</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">UShine<span>.</span></a>
+                <p>Industrial design studio based in Shenzhen, China. 
+                We help brands worldwide create products that people love.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Services</h5>
+                <a href="#">Industrial Design</a>
+                <a href="#">Structural Design</a>
+                <a href="#">Prototyping</a>
+                <a href="#">CMF Strategy</a>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <a href="#">About</a>
+                <a href="#">Portfolio</a>
+                <a href="#">Process</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h5>Contact</h5>
+                <a href="mailto:ouyang@ushinedesign.com">ouyang@ushinedesign.com</a>
+                <a href="tel:+8618665186922">+86 186 6518 6922</a>
+                <a href="#">Building 3, No.1 Xinsheng Rd,<br>Tangxia, Dongguan, China</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 UShine Industrial Design. All rights reserved.</span>
+            <div style="display:flex;gap:20px">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

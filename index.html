@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UShine 海外官网设计稿 - 三版风格对比</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #FAFAFA;
+            --bg-card: #FFFFFF;
+            --text: #0F172A;
+            --text-dim: #64748B;
+            --text-light: #94A3B8;
+            --border: #E2E8F0;
+            --blue: #2563EB;
+            --orange: #F97316;
+            --gold: #D4AF37;
+            --green: #10B981;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            text-align: center;
+            padding: 80px 24px 40px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+        .header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+        }
+        .header p {
+            font-size: 18px;
+            color: var(--text-dim);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: #EFF6FF;
+            color: var(--blue);
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 64px 24px;
+        }
+        .intro {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 48px;
+            border: 1px solid var(--border);
+        }
+        .intro h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+        .intro-item {
+            padding: 20px;
+            background: #F8FAFC;
+            border-radius: 12px;
+        }
+        .intro-item h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .intro-item p {
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        .style-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .style-card:hover {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transform: translateY(-4px);
+        }
+        .style-preview {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        .style-preview-a {
+            background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+        }
+        .style-preview-a .mini-hero {
+            font-size: 14px;
+            font-weight: 800;
+            color: #0F172A;
+            text-align: center;
+        }
+        .style-preview-a .mini-hero span {
+            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .style-preview-b {
+            background: #0A0A0A;
+        }
+        .style-preview-b .mini-hero {
+            font-family: 'Sora', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            color: #FAFAFA;
+            text-align: center;
+        }
+        .style-preview-b .mini-hero span {
+            background: linear-gradient(135deg, #F97316 0%, #EC4899 50%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .style-preview-c {
+            background: #000000;
+        }
+        .style-preview-c .mini-hero {
+            font-size: 14px;
+            font-weight: 700;
+            color: #F5F5F7;
+            text-align: center;
+        }
+        .style-preview-c .mini-hero span {
+            color: #D4AF37;
+        }
+        .style-body {
+            padding: 24px;
+        }
+        .style-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .tag-a { background: #EFF6FF; color: var(--blue); }
+        .tag-b { background: #FFF7ED; color: var(--orange); }
+        .tag-c { background: #FEFCE8; color: var(--gold); }
+        .style-body h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .style-body .desc {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .feature-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .feature-list li {
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+        }
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: 700;
+        }
+        .style-link {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .style-link:hover {
+            background: var(--text);
+            color: white;
+        }
+        .style-link-a:hover { background: var(--blue); border-color: var(--blue); }
+        .style-link-b:hover { background: var(--orange); border-color: var(--orange); }
+        .style-link-c:hover { background: var(--gold); border-color: var(--gold); }
+        
+        .recommendation {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+        .recommendation h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .rec-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .rec-table th, .rec-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+        }
+        .rec-table th {
+            font-weight: 600;
+            color: var(--text-dim);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .rec-table .style-name {
+            font-weight: 600;
+        }
+        .rec-table .best-for {
+            color: var(--text-dim);
+        }
+        .rec-table .rating {
+            font-weight: 700;
+        }
+        .star { color: #FBBF24; }
+        
+        .next-steps {
+            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+            border-radius: 16px;
+            padding: 48px;
+            text-align: center;
+            color: white;
+        }
+        .next-steps h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .next-steps p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+        .next-steps .btn {
+            display: inline-block;
+            background: white;
+            color: #2563EB;
+            padding: 12px 32px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-grid { grid-template-columns: 1fr; }
+            .intro-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <span class="badge">3 Design Proposals</span>
+    <h1>UShine Design — 海外官网改版方案</h1>
+    <p>三版不同海外风格的设计稿，针对不同目标市场和客户群体。点击预览查看完整效果。</p>
+</div>
+
+<div class="container">
+    <!-- 项目背景 -->
+    <div class="intro">
+        <h2>项目背景</h2>
+        <p style="font-size:15px;color:var(--text-dim);line-height:1.8">
+            友幸设计是一家位于深圳/东莞的工业设计公司，主营消费类电子产品设计（按摩椅、美颜器、健身器材等）。
+            现有官网为纯中文风格，为拓展海外市场，需要改版为多语言国际风格网站。以下三版设计稿分别对应不同的
+            海外市场偏好和品牌定位策略。
+        </p>
+        <div class="intro-grid">
+            <div class="intro-item">
+                <h4>🌐 多语言支持</h4>
+                <p>每版均内置语言切换器，支持 English / 中文 / Español / Deutsch / Français / 日本語 等主流语言</p>
+            </div>
+            <div class="intro-item">
+                <h4>📱 响应式设计</h4>
+                <p>所有版本均适配桌面端、平板和手机端，确保海外客户在任何设备上都有良好体验</p>
+            </div>
+            <div class="intro-item">
+                <h4>⚡ 轻量高效</h4>
+                <p>纯 HTML/CSS 实现，无需框架依赖，加载速度快，有利于海外 SEO 和转化率</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 三版对比 -->
+    <div class="comparison-grid">
+        <!-- Style A -->
+        <div class="style-card">
+            <div class="style-preview style-preview-a">
+                <div class="mini-hero">
+                    Transforming Ideas into<br><span>Iconic Products</span>
+                </div>
+            </div>
+            <div class="style-body">
+                <span class="style-tag tag-a">Style A</span>
+                <h3>Modern Minimalist</h3>
+                <p class="desc">
+                    参考Stripe / Linear风格。干净的白底设计，大量留白，专业蓝色调，
+                    给人以可信赖、专业的第一印象。适合B2B客户。
+                </p>
+                <ul class="feature-list">
+                    <li>Inter字体，清爽专业的排版</li>
+                    <li>蓝紫渐变品牌色，信任感强</li>
+                    <li>卡片式服务展示，清晰易读</li>
+                    <li>网格化作品集，hover动效流畅</li>
+                    <li>4步流程图，结构化呈现</li>
+                    <li>磨砂玻璃导航栏，现代感</li>
+                </ul>
+                <a href="style-a.html" class="style-link style-link-a" target="_blank">
+                    预览 Style A →
+                </a>
+            </div>
+        </div>
+
+        <!-- Style B -->
+        <div class="style-card">
+            <div class="style-preview style-preview-b">
+                <div class="mini-hero">
+                    We Design<br><span>Products</span> People<br>Obsess Over
+                </div>
+            </div>
+            <div class="style-body">
+                <span class="style-tag tag-b">Style B</span>
+                <h3>Bold Creative</h3>
+                <p class="desc">
+                    参考Awwwards获奖网站风格。深色底+橙紫渐变，大胆排版，
+                    动态blob背景和滚动marquee，充满创意能量。适合设计 agency 展示。
+                </p>
+                <ul class="feature-list">
+                    <li>Sora + Space Grotesk双字体</li>
+                    <li>橙粉紫渐变，视觉冲击力强</li>
+                    <li>Bento Grid布局，新颖独特</li>
+                    <li>浮动blob动画，背景生动</li>
+                    <li>跑马灯文字滚动效果</li>
+                    <li>Masonry瀑布流作品集</li>
+                    <li>大字号粗体标题，记忆点强</li>
+                </ul>
+                <a href="style-b.html" class="style-link style-link-b" target="_blank">
+                    预览 Style B →
+                </a>
+            </div>
+        </div>
+
+        <!-- Style C -->
+        <div class="style-card">
+            <div class="style-preview style-preview-c">
+                <div class="mini-hero">
+                    Design that <span>elevates</span><br>products into<br>experiences
+                </div>
+            </div>
+            <div class="style-body">
+                <span class="style-tag tag-c">Style C</span>
+                <h3>Dark Premium</h3>
+                <p class="desc">
+                    参考Apple官网风格。纯黑底+金色点缀，产品为中心的展示方式，
+                    极简优雅，高端定位。适合面向高端品牌客户。
+                </p>
+                <ul class="feature-list">
+                    <li>SF Pro风格字体，苹果级质感</li>
+                    <li>金色品牌色，高端奢华感</li>
+                    <li>特色产品聚焦展示区</li>
+                    <li>列表式服务展示，极简优雅</li>
+                    <li>圆角卡片+微妙边框，精致</li>
+                    <li>径向光晕效果，营造氛围</li>
+                    <li>滚动指示器，交互细节到位</li>
+                </ul>
+                <a href="style-c.html" class="style-link style-link-c" target="_blank">
+                    预览 Style C →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 推荐对比表 -->
+    <div class="recommendation">
+        <h2>三版风格对比 & 适用场景推荐</h2>
+        <table class="rec-table">
+            <thead>
+                <tr>
+                    <th>维度</th>
+                    <th>Style A — Modern Minimalist</th>
+                    <th>Style B — Bold Creative</th>
+                    <th>Style C — Dark Premium</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="style-name">设计风格</td>
+                    <td>清爽专业 · 白底蓝调</td>
+                    <td>大胆创意 · 暗底渐变</td>
+                    <td>高端简约 · 黑底金色</td>
+                </tr>
+                <tr>
+                    <td class="style-name">参考标杆</td>
+                    <td>Stripe / Linear / Notion</td>
+                    <td>Awwwards获奖站 / Framer</td>
+                    <td>Apple / Bang & Olufsen</td>
+                </tr>
+                <tr>
+                    <td class="style-name">目标客户</td>
+                    <td class="best-for">B2B采购经理、产品总监</td>
+                    <td class="best-for">创意品牌、初创公司、设计买家</td>
+                    <td class="best-for">高端品牌、奢侈品类客户</td>
+                </tr>
+                <tr>
+                    <td class="style-name">适合市场</td>
+                    <td class="best-for">北美 / 欧洲 / 日韩</td>
+                    <td class="best-for">北美 / 欧洲 / 澳洲</td>
+                    <td class="best-for">欧洲 / 中东 / 日韩</td>
+                </tr>
+                <tr>
+                    <td class="style-name">信任感</td>
+                    <td class="rating"><span class="star">★★★★★</span></td>
+                    <td class="rating"><span class="star">★★★★</span>☆</td>
+                    <td class="rating"><span class="star">★★★★★</span></td>
+                </tr>
+                <tr>
+                    <td class="style-name">创意表现</td>
+                    <td class="rating"><span class="star">★★★★</span>☆</td>
+                    <td class="rating"><span class="star">★★★★★</span></td>
+                    <td class="rating"><span class="star">★★★★</span>☆</td>
+                </tr>
+                <tr>
+                    <td class="style-name">高端感</td>
+                    <td class="rating"><span class="star">★★★★</span>☆</td>
+                    <td class="rating"><span class="star">★★★★</span>☆</td>
+                    <td class="rating"><span class="star">★★★★★</span></td>
+                </tr>
+                <tr>
+                    <td class="style-name">加载速度</td>
+                    <td class="rating"><span class="star">★★★★★</span></td>
+                    <td class="rating"><span class="star">★★★★</span>☆</td>
+                    <td class="rating"><span class="star">★★★★★</span></td>
+                </tr>
+                <tr>
+                    <td class="style-name">开发难度</td>
+                    <td>低 · 纯CSS</td>
+                    <td>中 · 含动画</td>
+                    <td>低 · 纯CSS</td>
+                </tr>
+                <tr>
+                    <td class="style-name">SEO友好</td>
+                    <td class="rating"><span class="star">★★★★★</span></td>
+                    <td class="rating"><span class="star">★★★★</span>☆</td>
+                    <td class="rating"><span class="star">★★★★★</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 小秋的建议 -->
+    <div class="recommendation">
+        <h2>🍂 小秋的建议</h2>
+        <div style="font-size:15px;color:var(--text-dim);line-height:1.8">
+            <p style="margin-bottom:16px">
+                <strong>如果只能选一版</strong>，我推荐 <strong>Style A — Modern Minimalist</strong>。
+                理由：友幸的核心客户是消费电子品牌方和贸易商，这类买家最看重的是
+                <strong>专业度、可靠性和流程透明度</strong>。Style A 的白底蓝调风格在北美和欧洲市场
+                接受度最高，给采购决策者的第一印象就是"这是一家靠谱的专业设计公司"。
+            </p>
+            <p style="margin-bottom:16px">
+                <strong>如果预算允许做两版</strong>：可以用 Style A 作为主站，再做一个 Style B 的
+                独立作品集子站（portfolio.ushinedesign.com），用大胆创意风格吸引设计圈关注，
+                双站互相导流。
+            </p>
+            <p style="margin-bottom:16px">
+                <strong>如果友幸要转型高端路线</strong>（比如做医疗美容器械、高端家居设计），
+                那么 <strong>Style C — Dark Premium</strong> 是最佳选择，金色+黑色的组合在奢侈品
+                和高端医疗器械领域非常吃香。
+            </p>
+            <p style="margin-bottom:16px">
+                <strong>多语言建议</strong>：第一优先上英文版（覆盖全球），第二上西班牙语（拉美市场+西班牙），
+                第三上日语或德语（根据实际客户来源）。
+            </p>
+            <p>
+                <strong>后续优化方向</strong>：①真实产品渲染图替换占位图 ②加 WhatsApp/邮箱在线咨询入口
+                ③加客户 Logo 墙（social proof） ④加 Google Analytics + Meta Pixel ⑤部署到海外CDN（如Cloudflare）
+            </p>
+        </div>
+    </div>
+
+    <!-- 下一步 -->
+    <div class="next-steps">
+        <h2>选好了？我来帮你落地</h2>
+        <p>选定风格后，我可以继续完善：真实产品图替换、多语言内容翻译、响应式细节调优、SEO优化等</p>
+        <a href="mailto:ouyang@ushinedesign.com" class="btn">告诉小秋你的选择 →</a>
+    </div>
+</div>
+
+</body>
+</html>
